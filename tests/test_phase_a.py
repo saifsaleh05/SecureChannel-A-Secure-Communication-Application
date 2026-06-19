@@ -1,6 +1,6 @@
 import unittest
 
-from phase_a import (
+from securechannel.phase_a import (
     KEY_MATERIAL_SIZE,
     X25519_BASE_POINT,
     PhaseAError,
