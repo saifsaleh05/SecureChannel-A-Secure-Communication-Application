@@ -1,7 +1,8 @@
 from securechannel.sha256 import DIGEST_SIZE
+from securechannel.hmac_sha256 import hmac_sha256
 
 
-HKDF_IMPLEMENTED = False
+HKDF_IMPLEMENTED = True
 MAX_HKDF_OUTPUT_SIZE = 255 * DIGEST_SIZE
 
 
@@ -23,7 +24,10 @@ def hkdf_extract(salt: bytes, input_key_material: bytes) -> bytes:
     if not isinstance(input_key_material, bytes):
         raise HkdfError("input key material must be bytes")
 
-    raise NotImplementedError("Implement HKDF-Extract from RFC 5869 using HMAC-SHA256.")
+    if salt == b"":
+        salt = b"\x00" * DIGEST_SIZE
+
+    return hmac_sha256(salt, input_key_material)
 
 
 def hkdf_expand(pseudorandom_key: bytes, info: bytes, length: int) -> bytes:
@@ -31,9 +35,22 @@ def hkdf_expand(pseudorandom_key: bytes, info: bytes, length: int) -> bytes:
         raise HkdfError("pseudorandom key must be bytes")
     if not isinstance(info, bytes):
         raise HkdfError("info must be bytes")
+
     validate_hkdf_length(length)
 
-    raise NotImplementedError("Implement HKDF-Expand from RFC 5869 using HMAC-SHA256.")
+    output = b""
+    previous_block = b""
+    block_index = 1
+
+    while len(output) < length:
+        previous_block = hmac_sha256(
+            pseudorandom_key,
+            previous_block + info + bytes([block_index]),
+        )
+        output += previous_block
+        block_index += 1
+
+    return output[:length]
 
 
 def hkdf(salt: bytes, input_key_material: bytes, info: bytes, length: int) -> bytes:
