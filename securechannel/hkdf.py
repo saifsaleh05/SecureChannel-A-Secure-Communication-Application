@@ -2,7 +2,6 @@ from securechannel.sha256 import DIGEST_SIZE
 from securechannel.hmac_sha256 import hmac_sha256
 
 
-HKDF_IMPLEMENTED = True
 MAX_HKDF_OUTPUT_SIZE = 255 * DIGEST_SIZE
 
 

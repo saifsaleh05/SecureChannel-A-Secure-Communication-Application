@@ -4,8 +4,6 @@ from securechannel.poly1305 import (
     BLOCK_SIZE,
     KEY_SIZE,
     P,
-    POLY1305_HELPERS_IMPLEMENTED,
-    POLY1305_IMPLEMENTED,
     TAG_SIZE,
     Poly1305Error,
     clamp_r,
@@ -84,18 +82,7 @@ class Poly1305ScaffoldTests(unittest.TestCase):
         with self.assertRaises(Poly1305Error):
             encode_block(b"x" * 17)
 
-    def test_poly1305_is_marked_unfinished_until_student_implementation(self):
-        if POLY1305_IMPLEMENTED:
-            self.skipTest("Poly1305 implementation has been enabled")
 
-        with self.assertRaises(NotImplementedError):
-            poly1305_mac(RFC8439_MAIN_MESSAGE, RFC8439_MAIN_KEY)
-
-
-@unittest.skipUnless(
-    POLY1305_HELPERS_IMPLEMENTED,
-    "Enable after implementing Poly1305 helper functions from RFC 8439.",
-)
 class Poly1305HelperCheckpointTests(unittest.TestCase):
     def test_little_endian_number_helpers(self):
         encoded = from_hex("0102030405060708090a0b0c0d0e0f10")
@@ -121,11 +108,6 @@ class Poly1305HelperCheckpointTests(unittest.TestCase):
             0x01100F0E0D0C0B0A090807060504030201,
         )
 
-
-@unittest.skipUnless(
-    POLY1305_IMPLEMENTED,
-    "Enable after implementing Poly1305 from RFC 8439.",
-)
 class Poly1305OfficialVectorTests(unittest.TestCase):
     def test_main_rfc8439_vector(self):
         self.assertEqual(poly1305_mac(RFC8439_MAIN_MESSAGE, RFC8439_MAIN_KEY), RFC8439_MAIN_TAG)

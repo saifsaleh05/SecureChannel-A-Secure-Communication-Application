@@ -2,8 +2,6 @@ import unittest
 
 from securechannel.chacha20 import (
     BLOCK_SIZE,
-    CHACHA20_HELPERS_IMPLEMENTED,
-    CHACHA20_IMPLEMENTED,
     KEY_SIZE,
     NONCE_SIZE,
     ChaCha20Error,
@@ -92,18 +90,6 @@ class ChaCha20ScaffoldTests(unittest.TestCase):
         with self.assertRaises(ChaCha20Error):
             serialize_words([0, -1])
 
-    def test_chacha20_is_marked_unfinished_until_student_implementation(self):
-        if CHACHA20_IMPLEMENTED:
-            self.skipTest("ChaCha20 implementation has been enabled")
-
-        with self.assertRaises(NotImplementedError):
-            chacha20_block(RFC8439_KEY, 1, RFC8439_BLOCK_NONCE)
-
-
-@unittest.skipUnless(
-    CHACHA20_HELPERS_IMPLEMENTED,
-    "Enable after implementing ChaCha20 helper functions from RFC 8439.",
-)
 class ChaCha20HelperCheckpointTests(unittest.TestCase):
     def test_little_endian_word_parsing(self):
         self.assertEqual(
@@ -142,11 +128,6 @@ class ChaCha20HelperCheckpointTests(unittest.TestCase):
     def test_initial_state_vector(self):
         self.assertEqual(initial_state(RFC8439_KEY, 1, RFC8439_BLOCK_NONCE), RFC8439_INITIAL_STATE)
 
-
-@unittest.skipUnless(
-    CHACHA20_IMPLEMENTED,
-    "Enable after implementing ChaCha20 from RFC 8439.",
-)
 class ChaCha20OfficialVectorTests(unittest.TestCase):
     def test_block_function_vector(self):
         self.assertEqual(chacha20_block(RFC8439_KEY, 1, RFC8439_BLOCK_NONCE), RFC8439_BLOCK)

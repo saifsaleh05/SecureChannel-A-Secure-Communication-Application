@@ -7,8 +7,6 @@ from securechannel.x25519 import (
     KEY_SIZE,
     P,
     U_COORDINATE_SIZE,
-    X25519_HELPERS_IMPLEMENTED,
-    X25519_IMPLEMENTED,
     X25519Error,
     conditional_swap,
     decode_little_endian,
@@ -92,18 +90,6 @@ class X25519ScaffoldTests(unittest.TestCase):
         with self.assertRaises(X25519Error):
             conditional_swap(0, "left", 2)
 
-    def test_x25519_is_marked_unfinished_until_student_implementation(self):
-        if X25519_IMPLEMENTED:
-            self.skipTest("X25519 implementation has been enabled")
-
-        with self.assertRaises(NotImplementedError):
-            x25519(BASE_POINT, BASE_POINT)
-
-
-@unittest.skipUnless(
-    X25519_HELPERS_IMPLEMENTED,
-    "Enable after implementing X25519 helper functions from RFC 7748.",
-)
 class X25519HelperCheckpointTests(unittest.TestCase):
     def test_decode_little_endian(self):
         self.assertEqual(decode_little_endian(from_hex("01020304")), 0x04030201)
@@ -128,11 +114,6 @@ class X25519HelperCheckpointTests(unittest.TestCase):
         self.assertEqual(conditional_swap(0, 11, 22), (11, 22))
         self.assertEqual(conditional_swap(1, 11, 22), (22, 11))
 
-
-@unittest.skipUnless(
-    X25519_IMPLEMENTED,
-    "Enable after implementing X25519 from RFC 7748.",
-)
 class X25519OfficialVectorTests(unittest.TestCase):
     def test_direct_rfc7748_vectors(self):
         for scalar, u_coordinate, expected in RFC7748_DIRECT_VECTORS:

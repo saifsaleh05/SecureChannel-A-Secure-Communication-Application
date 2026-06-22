@@ -2,7 +2,6 @@ from securechannel.chacha20 import KEY_SIZE, NONCE_SIZE, chacha20_block, chacha2
 from securechannel.poly1305 import TAG_SIZE, poly1305_mac
 
 
-AEAD_IMPLEMENTED = True
 BLOCK_SIZE = 16
 
 

@@ -1,7 +1,6 @@
 import unittest
 
 from securechannel.hmac_sha256 import (
-    HMAC_SHA256_IMPLEMENTED,
     HmacSha256Error,
     hmac_sha256,
     hmac_sha256_hex,
@@ -63,18 +62,6 @@ class HmacSha256ScaffoldTests(unittest.TestCase):
         with self.assertRaises(HmacSha256Error):
             hmac_sha256(b"key", "message")
 
-    def test_hmac_is_marked_unfinished_until_student_implementation(self):
-        if HMAC_SHA256_IMPLEMENTED:
-            self.skipTest("HMAC-SHA256 implementation has been enabled")
-
-        with self.assertRaises(NotImplementedError):
-            hmac_sha256(b"key", b"message")
-
-
-@unittest.skipUnless(
-    HMAC_SHA256_IMPLEMENTED,
-    "Enable after implementing HMAC-SHA256 from RFC 2104.",
-)
 class HmacSha256OfficialVectorTests(unittest.TestCase):
     def test_official_rfc4231_vectors(self):
         for key, message, expected_hex in OFFICIAL_HMAC_SHA256_VECTORS:

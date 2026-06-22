@@ -3,7 +3,6 @@ from securechannel.sha256 import BLOCK_SIZE, DIGEST_SIZE, sha256
 
 IPAD_BYTE = 0x36
 OPAD_BYTE = 0x5C
-HMAC_SHA256_IMPLEMENTED = True
 
 
 class HmacSha256Error(ValueError):

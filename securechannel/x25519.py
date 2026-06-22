@@ -4,8 +4,6 @@ BITS = 255
 P = (1 << 255) - 19
 A24 = 121665
 BASE_POINT = bytes([9]) + bytes(31)
-X25519_IMPLEMENTED = True
-X25519_HELPERS_IMPLEMENTED = True
 
 
 class X25519Error(ValueError):

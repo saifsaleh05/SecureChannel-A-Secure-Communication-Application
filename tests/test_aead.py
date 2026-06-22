@@ -1,7 +1,6 @@
 import unittest
 
 from securechannel.aead import (
-    AEAD_IMPLEMENTED,
     AeadError,
     build_mac_data,
     constant_time_equal,
@@ -66,18 +65,6 @@ class AeadScaffoldTests(unittest.TestCase):
         self.assertFalse(constant_time_equal(b"abc", b"abd"))
         self.assertFalse(constant_time_equal(b"abc", b"abcd"))
 
-    def test_aead_is_marked_unfinished_until_student_implementation(self):
-        if AEAD_IMPLEMENTED:
-            self.skipTest("AEAD implementation has been enabled")
-
-        with self.assertRaises(NotImplementedError):
-            encrypt(RFC8439_KEY, RFC8439_NONCE, RFC8439_PLAINTEXT, RFC8439_AAD)
-
-
-@unittest.skipUnless(
-    AEAD_IMPLEMENTED,
-    "Enable after implementing ChaCha20-Poly1305 AEAD from RFC 8439.",
-)
 class AeadOfficialVectorTests(unittest.TestCase):
     def test_pad16(self):
         self.assertEqual(pad16(b""), b"")

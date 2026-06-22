@@ -3,8 +3,6 @@ import unittest
 from securechannel.sha256 import (
     BLOCK_SIZE,
     DIGEST_SIZE,
-    SHA256_HELPERS_IMPLEMENTED,
-    SHA256_IMPLEMENTED,
     Sha256Error,
     compress_block,
     message_bit_length,
@@ -80,18 +78,7 @@ class Sha256ScaffoldTests(unittest.TestCase):
         with self.assertRaises(Sha256Error):
             sha256("abc")
 
-    def test_sha256_is_marked_unfinished_until_student_implementation(self):
-        if SHA256_IMPLEMENTED:
-            self.skipTest("SHA-256 implementation has been enabled")
 
-        with self.assertRaises(NotImplementedError):
-            sha256(b"abc")
-
-
-@unittest.skipUnless(
-    SHA256_HELPERS_IMPLEMENTED,
-    "Enable after implementing SHA-256 helper functions from FIPS 180-4.",
-)
 class Sha256HelperCheckpointTests(unittest.TestCase):
     def test_padding_for_short_message(self):
         padded = pad_message(b"abc")
@@ -134,11 +121,6 @@ class Sha256HelperCheckpointTests(unittest.TestCase):
             self.assertGreaterEqual(word, 0)
             self.assertLessEqual(word, 0xFFFFFFFF)
 
-
-@unittest.skipUnless(
-    SHA256_IMPLEMENTED,
-    "Enable after implementing SHA-256 from FIPS 180-4.",
-)
 class Sha256OfficialVectorTests(unittest.TestCase):
     def test_official_fips_vectors(self):
         for message, expected_hex in OFFICIAL_SHA256_VECTORS:

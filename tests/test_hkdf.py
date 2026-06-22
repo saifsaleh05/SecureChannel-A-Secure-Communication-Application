@@ -1,7 +1,6 @@
 import unittest
 
 from securechannel.hkdf import (
-    HKDF_IMPLEMENTED,
     MAX_HKDF_OUTPUT_SIZE,
     HkdfError,
     hkdf,
@@ -108,20 +107,6 @@ class HkdfScaffoldTests(unittest.TestCase):
         with self.assertRaises(HkdfError):
             hkdf_expand(b"prk", "info", 42)
 
-    def test_hkdf_is_marked_unfinished_until_student_implementation(self):
-        if HKDF_IMPLEMENTED:
-            self.skipTest("HKDF implementation has been enabled")
-
-        with self.assertRaises(NotImplementedError):
-            hkdf_extract(b"salt", b"ikm")
-        with self.assertRaises(NotImplementedError):
-            hkdf_expand(b"pseudorandom key", b"info", 42)
-
-
-@unittest.skipUnless(
-    HKDF_IMPLEMENTED,
-    "Enable after implementing HKDF from RFC 5869.",
-)
 class HkdfOfficialVectorTests(unittest.TestCase):
     def test_official_rfc5869_extract_vectors(self):
         for vector in OFFICIAL_HKDF_SHA256_VECTORS:
